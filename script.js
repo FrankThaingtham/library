@@ -24,17 +24,41 @@ function addBookToLibrary(title, author, pages, read) {
 const container = document.querySelector("#library");
 
 function renderLibrary() {
-    container.textContent = "";
+  container.textContent = "";
 
-    for (const book of myLibrary) {
-        console.log(book); // first verify loop works
+  for (const book of myLibrary) {
+    const card = document.createElement("div");
+    card.classList.add("book-card");
+    card.dataset.id = book.id;
 
-        const card = document.createElement("div");
-        card.classList.add("book-card");
-        card.dataset.id = book.id;
-        card.textContent = `${book.title} by ${book.author}`;
+    const title = document.createElement("h3");
+    title.textContent = book.title;
 
-        container.appendChild(card);
+    const author = document.createElement("p");
+    author.textContent = `Author: ${book.author}`;
+
+    const pages = document.createElement("p");
+    pages.textContent = `Pages: ${book.pages}`;
+
+    const status = document.createElement("p");
+    status.textContent = book.read ? "Status: Read ✅" : "Status: Not read yet ⏳";
+
+    const actions = document.createElement("div");
+    actions.classList.add("actions");
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.classList.add("toggle-read");
+    toggleBtn.textContent = "Toggle Read";
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.classList.add("remove-book");
+    removeBtn.textContent = "Remove";
+
+    actions.append(toggleBtn, removeBtn);
+    card.append(title, author, pages, status, actions);
+    container.appendChild(card);
   }
 }
 
