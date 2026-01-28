@@ -20,3 +20,25 @@ function addBookToLibrary(title, author, pages, read) {
   myLibrary.push(book);
   return book; 
 }
+
+const container = document.querySelector("#library");
+
+function renderLibrary() {
+    container.textContent = "";
+
+    for (const book of myLibrary) {
+        console.log(book); // first verify loop works
+
+        const card = document.createElement("div");
+        card.classList.add("book-card");
+        card.dataset.id = book.id;
+        card.textContent = `${book.title} by ${book.author}`;
+
+        container.appendChild(card);
+  }
+}
+
+addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, false);
+addBookToLibrary("Atomic Habits", "James Clear", 320, true);
+
+renderLibrary();
