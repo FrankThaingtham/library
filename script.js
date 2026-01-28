@@ -81,6 +81,21 @@ container.addEventListener("click", (e) => {
   removeBook(id);
 });
 
+container.addEventListener("click", (e) => {
+    const toggleBtn = e.target.closest(".toggle-read");
+    if (!toggleBtn) return;
+
+    const card = toggleBtn.closest(".book-card");
+    if (!card) return;
+
+    const id = card.dataset.id;              // <-- you were missing this line
+    const book = myLibrary.find(b => b.id === id);
+    if (!book) return;
+
+    book.toggleRead();
+    renderLibrary();
+});
+
 addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, false);
 addBookToLibrary("Atomic Habits", "James Clear", 320, true);
 
