@@ -21,6 +21,14 @@ function addBookToLibrary(title, author, pages, read) {
   return book; 
 }
 
+function removeBook(id) {
+    const indexToRemove = myLibrary.findIndex(book => book.id === id);
+    if (indexToRemove === -1) return; // not found, do nothing
+    myLibrary.splice(indexToRemove, 1);
+    renderLibrary()
+}
+
+
 const container = document.querySelector("#library");
 
 function renderLibrary() {
@@ -61,6 +69,17 @@ function renderLibrary() {
     container.appendChild(card);
   }
 }
+
+container.addEventListener("click", (e) => {
+  const removeBtn = e.target.closest(".remove-book");
+  if (!removeBtn) return;
+
+  const card = removeBtn.closest(".book-card");
+  if (!card) return;
+
+  const id = card.dataset.id;
+  removeBook(id);
+});
 
 addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, false);
 addBookToLibrary("Atomic Habits", "James Clear", 320, true);
