@@ -88,12 +88,49 @@ container.addEventListener("click", (e) => {
     const card = toggleBtn.closest(".book-card");
     if (!card) return;
 
-    const id = card.dataset.id;              // <-- you were missing this line
+    const id = card.dataset.id;              
     const book = myLibrary.find(b => b.id === id);
     if (!book) return;
 
     book.toggleRead();
     renderLibrary();
+});
+
+const newBookBtn = document.querySelector("#new-book-btn");
+const bookDialog = document.querySelector("#book-dialog");
+const bookForm = document.querySelector("#book-form");
+const cancelBtn = document.querySelector("#cancel-btn");
+
+newBookBtn.addEventListener("click", () => {
+  bookForm.reset();        
+  bookDialog.showModal();  
+});
+
+cancelBtn.addEventListener("click", () => {
+  bookDialog.close();      
+});
+
+bookForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(bookForm);
+
+  const title = String(formData.get("title") ?? "").trim();
+  const author = String(formData.get("author") ?? "").trim();
+  const pages = Number(formData.get("pages"));
+  const read = formData.get("read") === "on";
+
+  // basic validation
+  if (!title || !author || !Number.isFinite(pages) || pages <= 0) {
+    alert("Please enter a valid title, author, and pages.");
+    return;
+  }
+
+  addBookToLibrary(title, author, pages, read);
+  renderLibrary();
+
+  bookDialog.close();
+  bookForm.reset();
 });
 
 addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, false);
