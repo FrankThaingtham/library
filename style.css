@@ -1,0 +1,26 @@
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 24px;
+}
+
+#new-book-btn {
+  margin: 12px 0 20px;
+}
+
+#library {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.book-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.book-card .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
